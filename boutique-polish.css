@@ -106,8 +106,14 @@
 
 /* Bannière de la boutique : elle remplace l'image d'accueil quand elle existe. */
 .hero.has-banner {
+  aspect-ratio: 3 / 1;
+  min-height: 220px;
+  max-height: 440px;
+  padding: 0;
+  background-color: #0b1b36;
   background-position: center;
   background-size: cover;
+  background-repeat: no-repeat;
   color: #fff;
 }
 .hero.has-banner::before {
@@ -115,22 +121,18 @@
 }
 .hero.has-banner #welcome,
 .hero.has-banner .hero-signature { display: none; }
-.hero.has-banner .hero-shop-name {
-  display: block;
-  color: #fff;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
-}
+.hero.has-banner .hero-shop-name { display: none; }
 
 /* Bandeau d'accueil : l'image de légumes reste réservée à l'alimentation. */
 .hero-shop-name { display: none; }
-body.boutique-non-alimentation .hero {
+body.boutique-non-alimentation .hero:not(.has-banner) {
   background: linear-gradient(135deg, #FFE8C2 0%, #FFC978 100%);
   color: #4A1700;
 }
-body.boutique-non-alimentation .hero::before { background: transparent; }
-body.boutique-non-alimentation .hero #welcome,
-body.boutique-non-alimentation .hero .hero-signature { display: none; }
-body.boutique-non-alimentation .hero .hero-shop-name {
+body.boutique-non-alimentation .hero:not(.has-banner)::before { background: transparent; }
+body.boutique-non-alimentation .hero:not(.has-banner) #welcome,
+body.boutique-non-alimentation .hero:not(.has-banner) .hero-signature { display: none; }
+body.boutique-non-alimentation .hero:not(.has-banner) .hero-shop-name {
   display: block;
   font-size: 1.6em;
   font-weight: 700;
@@ -138,7 +140,14 @@ body.boutique-non-alimentation .hero .hero-shop-name {
   text-wrap: balance;
 }
 @media (max-width: 480px) {
-  body.boutique-non-alimentation .hero .hero-shop-name { font-size: 1.35em; }
+  body.boutique-non-alimentation .hero:not(.has-banner) .hero-shop-name { font-size: 1.35em; }
+}
+@media (max-width: 640px) {
+  .hero.has-banner {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    max-height: none;
+  }
 }
 
 /* Vignettes sans photo : fond crème et icône panier orange pâle. */
